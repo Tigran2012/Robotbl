@@ -51,10 +51,16 @@ void loop() {
 }
 
 void forward(){
+  analogWrite(Lspd, mSpeed);
+  analogWrite(Rspd, mSpeed);
+  digitalWrite(Lrt, HIGH);
+  digitalWrite(Rrt, HIGH);
+}
+
+void right(){
   analogWrite(Lspd, rSpeed);
   analogWrite(Rspd, rSpeed);
   digitalWrite(Lrt, HIGH);
   digitalWrite(Rrt, LOW);
 }
-
 //Готова
