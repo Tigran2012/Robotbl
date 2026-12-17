@@ -13,14 +13,48 @@ int distance = 0;
 bool sOK = false;
 int rSpeed = 255;
 int mSpeed = 200;
+int d = 300;
 
 void setup() {
-  // put your setup code here, to run once:
+  
+  pinMode(Lspd, OUTPUT);
+  pinMode(Lrt, OUTPUT);
+  pinMode(Rspd, OUTPUT);
+  pinMode(Rrt, OUTPUT);
+  
+  Serial.begin(9600);
 
+  if (!lox.begin()) {
+    Serial.println("Failed to boot VL53L0X");
+    while (1);
+  }
+  
+  Serial.println("VL53L0X sensor online!");
+  sensorOK = true;
+  delay(100);
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
-
+  if(sensorOK) {
+    VL53L0X_RangingMeasurementData_t measure;
+    lox.rangingTest(&measure, false);
+    
+    distance = measure.RangeMilliMeter;
+    forward();
+    if (distance < 100 && distance > 20){
+      forward();
+      delay(10);
+    else {
+      right();
+    }
+  }
 }
-//Чето я устал, спать наверное пойду
+
+void forward(){
+  analogWrite(Lspd, rSpeed);
+  analogWrite(Rspd, rSpeed);
+  digitalWrite(Lrt, HIGH);
+  digitalWrite(Rrt, LOW);
+}
+
+//Готова
